@@ -295,6 +295,8 @@
           document.getElementById('form-success').style.display = 'block';
           // mesure GA4 (mode consentement appliqué par main.js) — nom distinct des conversions Google Ads du devis
           if (typeof window.gtag === 'function') window.gtag('event', 'contact_submit', { form: 'contact' });
+          // Google Ads : conversion SECONDAIRE « Contactformulier verzonden » (après confirmation de l'envoi)
+          if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: 'AW-18373323504/AFXICOLBvsUdEPDVirlE' });
         })
         .catch(function() {
           btn.textContent = orig;

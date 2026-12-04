@@ -79,6 +79,12 @@ export function wireSubmit(form, ctx) {
       lead_brand: v('Gewenst_Merk_Borne'), lead_network: v('Type_Installatie'), lead_battery: v('thuisbatterij'), lead_inverter: v('omvormer_type'), lead_region: region
     });
     window.gtag('event', 'SUBMIT_LEAD_FORM', { currency: 'EUR', value: 1 });
+    // Google Ads : conversion PRINCIPALE « Devisaanvraag verzonden » — seulement après la confirmation
+    // de l'enregistrement (Netlify OK), jamais au simple clic sur le bouton
+    window.gtag('event', 'conversion', {
+      send_to: 'AW-18373323504/380zCN_BvsUdEPDVirlE', value: 1.0, currency: 'EUR',
+      transaction_id: 'devis-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8)
+    });
   }
 }
 

@@ -156,6 +156,8 @@
     if (!name) return;
     var zone = a.closest('[id]') || a.closest('[class]');
     window.gtag('event', name, { link_location: zone ? (zone.id || String(zone.className).split(' ')[0]) : 'page', transport_type: 'beacon' });
+    // Google Ads : clic sur le numéro = conversion SECONDAIRE (observée, n'oriente pas les enchères)
+    if (name === 'click_call') window.gtag('event', 'conversion', { send_to: 'AW-18373323504/KA-SCOXBvsUdEPDVirlE' });
   });
 
   /* ── Google Analytics 4 + Google Consent Mode v2 + bannière RGPD ──
@@ -182,6 +184,9 @@
     document.head.appendChild(gs);
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { anonymize_ip: true });
+    // Google Ads (compte BORNEXA 537-197-6495) : balise de conversion directe, même mode consentement.
+    // Les conversions partent seulement sur une action réelle (devis envoyé, contact envoyé, clic sur le numéro).
+    window.gtag('config', 'AW-18373323504');
     function setConsent(state) {
       var v = (state === 'granted') ? 'granted' : 'denied';
       localStorage.setItem(KEY, v);

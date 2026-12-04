@@ -327,6 +327,10 @@
           ev.preventDefault();
           var data=new URLSearchParams(new FormData(form)).toString();
           fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data})
+            .then(function(r){
+              // Google Ads : conversion SECONDAIRE (contact) seulement si l'envoi est confirmé
+              if(r&&r.ok&&typeof window.gtag==='function'){window.gtag('event','conversion',{send_to:'AW-18373323504/AFXICOLBvsUdEPDVirlE'});}
+            })
             .catch(function(){}).finally(function(){
               form.style.display='none';
               document.getElementById('wl-ok').className='wl-ok show';
