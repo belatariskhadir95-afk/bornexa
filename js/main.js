@@ -196,8 +196,8 @@
 
     var lang = document.documentElement.lang || localStorage.getItem('bornexa-lang') || 'nl';
     var T = {
-      nl: { msg: 'We gebruiken anonieme statistieken (Google Analytics) om de site te verbeteren.', ok: 'Akkoord', no: 'Weigeren', link: 'Privacy' },
-      fr: { msg: 'Nous utilisons des statistiques anonymes (Google Analytics) pour améliorer le site.', ok: 'Accepter', no: 'Refuser', link: 'Confidentialité' }
+      nl: { msg: 'We gebruiken cookies voor statistieken (Google Analytics) en om onze advertenties te meten (Google Ads).', ok: 'Akkoord', no: 'Weigeren', link: 'Privacy' },
+      fr: { msg: 'Nous utilisons des cookies pour les statistiques (Google Analytics) et pour mesurer nos publicités (Google Ads).', ok: 'Accepter', no: 'Refuser', link: 'Confidentialité' }
     };
     var l = T[lang] || T.nl;
 
