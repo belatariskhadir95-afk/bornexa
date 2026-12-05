@@ -122,6 +122,14 @@
 /herstelling-laadpaal            /reparation-borne-recharge  301!
 /laadpaal-depannage              /reparation-borne-recharge  301!
 
+# Elektricien : travaux électriques & dépannage (2026-12-05) — public, indexable
+/elektricien.html                /elektricien                301!
+/elektriciteitswerken            /elektricien                301!
+/depannage-elektriciteit         /elektricien                301!
+/electricien                     /fr/elektricien             301!
+/travaux-electriques             /fr/elektricien             301!
+/depannage-electricite           /fr/elektricien             301!
+
 # Installatie eigen laadpaal (2026-06-18) — public, indexable
 /installation-borne-fournie-client.html  /installation-borne-fournie-client  301!
 /borne-deja-achetee              /installation-borne-fournie-client  301!
