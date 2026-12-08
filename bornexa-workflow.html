@@ -521,7 +521,7 @@ function renderDossier(){
    +'<h3>'+(nl?'Smart & bronnen':'Smart & sources')+'</h3><dl>'+(wantsSmart()?'<dt>Load balancing / P1</dt><dd>✓ '+(smartModuleRef(dim)||'')+'</dd>':'')+(D.solar.hasSolar==='ja'?'<dt>'+(nl?'Zonnepanelen':'Solaire')+'</dt><dd>✓ '+esc(D.solar.pvInfo||'')+'</dd>':'')+(D.solar.hasBattery&&D.solar.hasBattery!=='nee'?'<dt>'+(nl?'Thuisbatterij':'Batterie')+'</dt><dd>'+esc(D.solar.hasBattery)+'</dd>':'')+'</dl>'
    +'<h3>'+(nl?'Metingen RGIE':'Mesures RGIE')+'</h3><dl>'+meas(nl?'Aardweerstand':'Terre',m.earthOhm,'Ω',e==null?null:e<100)+meas('RCD',m.rcdMa,'mA',rm==null?null:rm<=30)+meas('RCD',m.rcdMs,'ms',rt==null?null:rt<300)+meas('PE',m.peOhm,'Ω',pe==null?null:pe<2)+meas(nl?'Isolatie':'Isolement',m.iso,'MΩ',iso==null?null:iso>=0.5)+meas(nl?'Spanning':'Tension',m.voltage,'V',null)+'</dl>'
    +'<h3>'+(nl?'Garantie':'Garantie')+'</h3><p style="font-size:.84rem">'+(nl?'2 jaar installatiegarantie + fabrieksgarantie. App geconfigureerd en getest.':'2 ans de garantie installation + constructeur. Application configurée et testée.')+'</p>'
-   +'<div class="doc-foot" style="text-align:center;font-size:.7rem;color:var(--muted);margin-top:18px;padding-top:10px;border-top:1px solid var(--border)">BORNEXA · Boortmeerbeek (3190) · +32 489 24 77 60 · info@bornexa.be</div>'
+   +'<div class="doc-foot" style="text-align:center;font-size:.7rem;color:var(--muted);margin-top:18px;padding-top:10px;border-top:1px solid var(--border)">BORNEXA · Boortmeerbeek (3190) · +32 460 20 38 39 · info@bornexa.be</div>'
    +'<div class="doc-schema"><h3>'+(nl?'EENDRAADSCHEMA':'SCHÉMA UNIFILAIRE')+'</h3>'+buildUni()+'</div>';
 }
 function renderSummary(){

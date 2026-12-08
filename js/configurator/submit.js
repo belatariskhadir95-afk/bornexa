@@ -93,7 +93,7 @@ export function fallbackScreen(d) {
   const el = document.createElement('div');
   el.className = 'cfg-fallback';
   el.innerHTML = `<h3>${d.fallbackTitle}</h3><p>${d.fallbackMsg}</p>` +
-    '<div class="cfg-fallback-btns"><a href="tel:+32489247760" class="cfg-next">☎ +32 489 24 77 60</a>' +
+    '<div class="cfg-fallback-btns"><a href="tel:+32460203839" class="cfg-next">☎ +32 460 20 38 39</a>' +
     '<a href="https://wa.me/32489247760" target="_blank" rel="noopener noreferrer" class="cfg-wa">WhatsApp</a></div>';
   return el;
 }
