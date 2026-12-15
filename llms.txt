@@ -28,7 +28,7 @@
 - Single-phase 230 V: up to 7.4 kW (32 A).
 - Three-phase 3×400 V + N: up to 11 kW (16 A) or 22 kW (32 A), depending on the car's onboard charger.
 - Three-phase 3×230 V without neutral (older Belgian networks, frequent in Brussels): a charger only charges single-phase (between two phases), even when connected in three-phase. Maximum power = 230 V × current: 3.7 kW at 16 A, 5.7 kW at 25 A, 7.4 kW at 32 A — never 11 or 22 kW.
-- Bidirectional charging (V2H) with the BMW Wallbox Professional requires a single-phase 230 V or a 3×400 V + N connection; it is not possible on 3×230 V without neutral. A bidirectional charger must be notified to the grid operator beforehand.
+- Bidirectional charging (V2H) with BMW in Belgium: according to BMW, it only works with the BMW Wallbox Professional 11 kW (three-phase), on a 3×400 V + N connection. The 7.4 kW single-phase version does not do V2H in Belgium and, according to BMW technical support, has been temporarily withdrawn from sale in Belgium since December 2026. V2H is not possible on 3×230 V without neutral. A bidirectional charger must be notified to the grid operator beforehand.
 - Current Tesla Model 3 and Model Y charge at most 11 kW on AC.
 - Solar charging is driven by the energy actually injected into the grid (measured at the meter), not by solar production; a home battery is usually charged first.
 
