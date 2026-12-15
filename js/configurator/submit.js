@@ -1,8 +1,11 @@
 /* BORNEXA — configurateur · envoi de la demande
    Identique à l'ancien formulaire : Netlify Forms (→ Make → Notion), notification EmailJS,
-   conversions GA4, et repli « contact direct » si rien ne répond en 10 s (jamais de faux succès). */
+   conversions GA4, et repli « contact direct » si rien ne répond à temps (jamais de faux succès).
+   Photos réduites avant l'envoi (photos.js) ; délai 10 s, 30 s avec photos. Si la réponse
+   arrive après l'écran de repli, l'écran de confirmation le remplace. */
 import { clearOutside, clearHidden, emailParams, invalidContact } from './steps.js';
 import { dict } from './i18n.js';
+import { formBody, hasFiles } from './photos.js?v=2026-12-15';
 
 export function wireSubmit(form, ctx) {
   const btn = form.querySelector('#btn-submit');
@@ -32,15 +35,14 @@ export function wireSubmit(form, ctx) {
     form.elements.lang.value = lang;
     const params = emailParams(form, lang, d);
 
-    let done = false;
-    const finish = () => { if (done) return; done = true; ctx.onSuccess(); track(); };
+    let state = '';                              // '' en cours · 'fallback' · 'ok'
+    const finish = () => { if (state === 'ok') return; state = 'ok'; ctx.onSuccess(); track(); };
     const fallback = () => {
-      if (done) return; done = true;
-      try { localStorage.setItem('bornexa-devis-retry', JSON.stringify(params)); } catch (err) { /* rien */ }
+      if (state) return; state = 'fallback';
       sending = false; btn.disabled = false; btn.innerHTML = label;
       ctx.onFallback(d);
     };
-    const safety = setTimeout(fallback, 10000);
+    const safety = setTimeout(fallback, hasFiles(form) ? 30000 : 10000);
 
     // notification e-mail (EmailJS) — au mieux, ne bloque jamais l'envoi
     try {
@@ -49,8 +51,10 @@ export function wireSubmit(form, ctx) {
       }
     } catch (err) { /* rien */ }
 
-    // enregistrement du lead (Netlify Forms) + confirmation
-    fetch('/', { method: 'POST', body: new FormData(form) })
+    // enregistrement du lead (Netlify Forms, photos réduites) + confirmation
+    formBody(form)
+      .catch(() => new FormData(form))
+      .then((body) => fetch('/', { method: 'POST', body }))
       .then((r) => { clearTimeout(safety); (r && r.ok) ? finish() : fallback(); })
       .catch(() => { clearTimeout(safety); fallback(); });
   });

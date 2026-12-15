@@ -7,7 +7,7 @@ import { detectLang, dict, fmt } from './i18n.js';
 import { createScene, deriveScene } from './scene.js';
 import { createProgress } from './progress.js';
 import { createSummary } from './summary.js';
-import { wireSubmit, fallbackScreen } from './submit.js';
+import { wireSubmit, fallbackScreen } from './submit.js?v=2026-12-15';
 import * as store from './store.js';
 import { createAnalytics } from './analytics.js';
 
@@ -192,10 +192,12 @@ function boot(root) {
   }
 
   /* ── envoi ── */
+  let fallbackEl = null;
   wireSubmit(form, {
     lang: () => lang,
     flow: () => flow,
     onSuccess() {
+      if (fallbackEl) { fallbackEl.remove(); fallbackEl = null; }   // réponse arrivée après le repli
       ga.submitted();
       store.clear();
       form.hidden = true;
@@ -210,7 +212,7 @@ function boot(root) {
     onFallback(d) {
       form.hidden = true;
       root.querySelector('#cfg-progress').hidden = true;
-      const el = fallbackScreen(d);
+      const el = fallbackEl = fallbackScreen(d);
       form.after(el);
       el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     }
