@@ -5,7 +5,7 @@
    arrive après l'écran de repli, l'écran de confirmation le remplace. */
 import { clearOutside, clearHidden, emailParams, invalidContact } from './steps.js';
 import { dict } from './i18n.js';
-import { formBody, hasFiles } from './photos.js?v=2026-12-15';
+import { formBody, hasFiles } from './photos.js';
 
 export function wireSubmit(form, ctx) {
   const btn = form.querySelector('#btn-submit');
