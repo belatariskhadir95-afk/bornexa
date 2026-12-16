@@ -13,6 +13,7 @@ import { execSync } from 'node:child_process';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { prerenderLang } from './scripts/prerender-lang.mjs';
+import { translateLdFr } from './scripts/ld-fr.mjs';
 
 const DIST = 'dist';
 
@@ -178,6 +179,13 @@ function applyFrHead(html) {
   return html;
 }
 const prStats = { pages: 0, replaced: 0, removedBlocks: 0, emptiedBlocks: 0, scriptTexts: 0 };
+// JSON-LD des pages FR : textes NL traduits avec les traductions de la page, questions de FAQ restées en NL retirées
+const ldStats = { translated: 0, droppedQuestions: 0, droppedFaq: 0 };
+function ldFr(html, srcHtml) {
+  const { html: out, stats } = translateLdFr(html, srcHtml, TRANSLATIONS.nl, TRANSLATIONS.fr);
+  for (const k of Object.keys(ldStats)) ldStats[k] += stats[k];
+  return out;
+}
 function prerenderFr(html) {
   const { html: out, stats } = prerenderLang(html, TRANSLATIONS.fr, 'fr');
   prStats.pages++;
@@ -213,6 +221,7 @@ for (const slug of frSlugs) {
   // corps de page en FR dans le HTML lui-même (avant la réécriture des liens : lang.js cible href="services"…)
   fr = prerenderFr(fr);
   fr = keepLdLang(fr, 'fr');
+  fr = ldFr(fr, src);
   // liens internes (slugs nus) → /fr/… s'ils ont un jumeau FR, sinon vers la racine
   // (sous /fr/, un lien relatif « privacy » se résoudrait en /fr/privacy, qui n'existe pas)
   fr = fr.replace(/href="([a-z0-9][a-z0-9-]*)(#[^"]*)?"/gi, (m, s, anchor) =>
@@ -233,7 +242,7 @@ for (const f of readdirSync(DIST).filter((x) => x.endsWith('.html'))) {
   const h = readFileSync(p, 'utf8');
   if (!/<html[^>]*\blang=["']fr["']/i.test(h)) continue;
   if (isNoindex(h)) continue; // outils internes et pages légales : on n'y touche pas
-  let out = keepLdLang(prerenderFr(applyFrHead(h)), 'fr');
+  let out = ldFr(keepLdLang(prerenderFr(applyFrHead(h)), 'fr'), h);
   // liens internes → jumeau /fr/ quand il existe (sinon un visiteur FR retombait sur la page NL)
   out = out.replace(/href="([a-z0-9][a-z0-9-]*)(#[^"]*)?"/gi, (m, s, anchor) =>
     frSlugs.has(s) ? `href="/fr/${s === 'index' ? '' : s}${anchor || ''}"` : m);
@@ -375,3 +384,4 @@ ${feedItems.map((it) => `    <item>
 
 console.log(`✅ Build terminé → dist/ (CSS + JS minifiés, ${webpCount} images en WebP, ${frCount} pages FR /fr/, ${sitemapUpdated} lastmod sitemap, ${sitemapDropped} URL retirées du sitemap)`);
 console.log(`   Empreintes cache : ${versioned} références · Flux RSS : ${feedItems.length} articles · Pré-rendu FR : ${prStats.pages} pages, ${prStats.replaced} textes traduits, ${prStats.removedBlocks + prStats.emptiedBlocks} blocs NL retirés, ${prStats.scriptTexts} textes de script · Pages FR natives reliées aux jumeaux /fr/ : ${frNativeCount}`);
+console.log(`   JSON-LD FR : ${ldStats.translated} textes traduits, ${ldStats.droppedQuestions} questions de FAQ restées en NL retirées, ${ldStats.droppedFaq} blocs FAQ vides retirés`);

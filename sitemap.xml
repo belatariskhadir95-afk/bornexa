@@ -76,7 +76,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
       <image:image>
-      <image:loc>https://www.bornexa.be/images/og-installation-cable.jpg</image:loc>
+      <image:loc>https://www.bornexa.be/images/og-wallbox-installation.jpg</image:loc>
       <image:caption>FAQ laadpaal installatie</image:caption>
     </image:image>
   </url>
@@ -148,7 +148,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
       <image:image>
-      <image:loc>https://www.bornexa.be/images/og-installation-cable.jpg</image:loc>
+      <image:loc>https://www.bornexa.be/images/og-cover-wallbox-tesla.jpg</image:loc>
       <image:caption>Garantie SAV laadpaal</image:caption>
     </image:image>
   </url>
@@ -253,7 +253,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
       <image:image>
-      <image:loc>https://www.bornexa.be/images/og-installation-conduit.jpg</image:loc>
+      <image:loc>https://www.bornexa.be/images/og-cover-wallbox-tesla.jpg</image:loc>
       <image:caption>Prime borne recharge Bruxelles 2026</image:caption>
     </image:image>
   </url>
