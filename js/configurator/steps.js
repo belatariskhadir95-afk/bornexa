@@ -122,7 +122,8 @@ export function emailParams(form, lang, d) {
     battery: v('thuisbatterij'),
     inverter_type: v('omvormer_type'),
     distance: v('afstand_bord'),
-    postcode: v('postcode')
+    postcode: v('postcode'),
+    source: v('bron')
   };
 }
 

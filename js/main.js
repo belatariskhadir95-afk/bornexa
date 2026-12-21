@@ -308,3 +308,29 @@
     hero.addEventListener('pointerleave', function () { mx = -999; my = -999; if (glow) glow.style.opacity = '0'; });
   }
 })();
+
+/* ── Origine des visites (annonces Google Ads) ──
+   Les paramètres utm de l'adresse d'arrivée suivent les liens internes cliqués, pour que le
+   formulaire de devis sache d'où vient la demande (champ caché « bron », js/configurator/source.js).
+   Rien n'est stocké (ni cookie, ni stockage local) : seule l'adresse du lien cliqué change. */
+(function () {
+  'use strict';
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var here;
+  try { here = new URLSearchParams(location.search); } catch (e) { return; }
+  var carry = KEYS.filter(function (k) { return here.get(k); });
+  if (!carry.length) return;
+  function decorate(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
+    if (/\.(pdf|jpe?g|png|webp|svg|gif|zip|ics|vcf|xml|txt)$/i.test(u.pathname)) return;
+    // un lien qui porte déjà ses propres utm (ou la même ancre de page) reste tel quel
+    if (KEYS.some(function (k) { return u.searchParams.has(k); })) return;
+    carry.forEach(function (k) { u.searchParams.set(k, here.get(k)); });
+    a.setAttribute('href', u.href);
+  }
+  ['click', 'auxclick', 'contextmenu'].forEach(function (t) { document.addEventListener(t, decorate, true); });
+})();

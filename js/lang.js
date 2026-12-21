@@ -130,6 +130,10 @@
         try {
           var dest = new URL(alt.getAttribute('href'), location.href);
           if (dest.pathname.replace(/\/$/, '') !== location.pathname.replace(/\/$/, '')) {
+            // les paramètres utm (annonce d'origine) suivent le changement de langue
+            new URLSearchParams(location.search).forEach(function (v, k) {
+              if (/^utm_/.test(k) && !dest.searchParams.has(k)) dest.searchParams.set(k, v);
+            });
             location.href = dest.href;
             return;
           }

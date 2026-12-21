@@ -2,10 +2,15 @@
    Identique à l'ancien formulaire : Netlify Forms (→ Make → Notion), notification EmailJS,
    conversions GA4, et repli « contact direct » si rien ne répond à temps (jamais de faux succès).
    Photos réduites avant l'envoi (photos.js) ; délai 10 s, 30 s avec photos. Si la réponse
-   arrive après l'écran de repli, l'écran de confirmation le remplace. */
+   arrive après l'écran de repli, l'écran de confirmation le remplace.
+   Origine de la demande (annonce Google Ads, autre site, accès direct) : champ caché « bron » (source.js). */
 import { clearOutside, clearHidden, emailParams, invalidContact } from './steps.js';
 import { dict } from './i18n.js';
 import { formBody, hasFiles } from './photos.js';
+import { sourceLabel } from './source.js';
+
+// origine de la visite, lue une seule fois à l'arrivée sur la page
+const SOURCE = sourceLabel(location.search, document.referrer, location.hostname);
 
 export function wireSubmit(form, ctx) {
   const btn = form.querySelector('#btn-submit');
@@ -33,6 +38,7 @@ export function wireSubmit(form, ctx) {
     clearOutside(form, ctx.flow());
     clearHidden(form);
     form.elements.lang.value = lang;
+    if (form.elements.bron) form.elements.bron.value = SOURCE;
     const params = emailParams(form, lang, d);
 
     let state = '';                              // '' en cours · 'fallback' · 'ok'
